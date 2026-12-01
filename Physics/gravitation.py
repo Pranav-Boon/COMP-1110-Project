@@ -1,0 +1,202 @@
+import math
+
+G = 6.674e-11  # gravitational constant, N m^2 / kg^2
+
+
+def gravForce(m1=None, m2=None, r=None, F=None):
+    """Ask which variable of F = G*m1*m2 / r**2 to find, ask for the other values,
+    and return the answer."""
+    print("\nF = G*m1*m2 / r**2")
+    print("1- Find force F")
+    print("2- Find mass m1")
+    print("3- Find mass m2")
+    print("4- Find distance r")
+    while True:
+        choice = input("Input the number of your choice: ")
+        if choice == "1" or choice == "2" or choice == "3" or choice == "4":
+            break
+        print("Invalid choice. Please enter 1, 2, 3 or 4.")
+
+    # placeholders: the variable we solve for is replaced by the answer below
+    m1 = m2 = r = F = 1.0
+    while True:
+        try:
+            if choice != "1":
+                F = float(input("Enter F (N): "))
+            if choice != "2":
+                m1 = float(input("Enter m1 (kg): "))
+            if choice != "3":
+                m2 = float(input("Enter m2 (kg): "))
+            if choice != "4":
+                r = float(input("Enter r (m): "))
+        except ValueError:
+            print("Invalid input. Please enter a number, for example 5.97e24")
+            continue
+        if not (F > 0 and m1 > 0 and m2 > 0 and r > 0):
+            print("All values must be greater than 0. Please try again.")
+            continue
+        break
+
+    if choice == "1":
+        answer = G * m1 * m2 / r ** 2
+        print(f"F = {answer:.4g} N")
+    elif choice == "2":
+        answer = F * r ** 2 / (G * m2)
+        print(f"m1 = {answer:.4g} kg")
+    elif choice == "3":
+        answer = F * r ** 2 / (G * m1)
+        print(f"m2 = {answer:.4g} kg")
+    else:
+        answer = math.sqrt(G * m1 * m2 / F)
+        print(f"r = {answer:.4g} m")
+    return answer
+
+
+def gravAcc(m1=None, r=None, g=None):
+    """Ask which variable of g = G*m1 / r**2 to find, ask for the other values,
+    and return the answer."""
+    print("\ng = G*m1 / r**2")
+    print("1- Find acceleration g")
+    print("2- Find mass m1")
+    print("3- Find distance r")
+    while True:
+        choice = input("Input the number of your choice: ")
+        if choice == "1" or choice == "2" or choice == "3":
+            break
+        print("Invalid choice. Please enter 1, 2 or 3.")
+
+    m1 = r = g = 1.0
+    while True:
+        try:
+            if choice != "1":
+                g = float(input("Enter g (m/s^2): "))
+            if choice != "2":
+                m1 = float(input("Enter m1 (kg): "))
+            if choice != "3":
+                r = float(input("Enter r (m): "))
+        except ValueError:
+            print("Invalid input. Please enter a number, for example 5.97e24")
+            continue
+        if not (g > 0 and m1 > 0 and r > 0):
+            print("All values must be greater than 0. Please try again.")
+            continue
+        break
+
+    if choice == "1":
+        answer = G * m1 / r ** 2
+        print(f"g = {answer:.4g} m/s^2")
+    elif choice == "2":
+        answer = g * r ** 2 / G
+        print(f"m1 = {answer:.4g} kg")
+    else:
+        answer = math.sqrt(G * m1 / g)
+        print(f"r = {answer:.4g} m")
+    return answer
+
+
+def gravPotential(m1=None, m2=None, r=None, E=None):
+    """Ask which variable of E = -G*m1*m2 / r to find, ask for the other values,
+    and return the answer. E is negative; the user types its size and the
+    minus sign is added by the program."""
+    print("\nE = -G*m1*m2 / r")
+    print("1- Find energy E")
+    print("2- Find mass m1")
+    print("3- Find mass m2")
+    print("4- Find distance r")
+    while True:
+        choice = input("Input the number of your choice: ")
+        if choice == "1" or choice == "2" or choice == "3" or choice == "4":
+            break
+        print("Invalid choice. Please enter 1, 2, 3 or 4.")
+
+    m1 = m2 = r = E = 1.0  # E here means the size |E|
+    while True:
+        try:
+            if choice != "1":
+                E = float(input("Enter the size of E, without the minus sign (J): "))
+            if choice != "2":
+                m1 = float(input("Enter m1 (kg): "))
+            if choice != "3":
+                m2 = float(input("Enter m2 (kg): "))
+            if choice != "4":
+                r = float(input("Enter r (m): "))
+        except ValueError:
+            print("Invalid input. Please enter a number, for example 5.97e24")
+            continue
+        if not (E > 0 and m1 > 0 and m2 > 0 and r > 0):
+            print("All values must be greater than 0. Please try again.")
+            continue
+        break
+
+    if choice == "1":
+        answer = -G * m1 * m2 / r
+        print(f"E = {answer:.4g} J")
+    elif choice == "2":
+        answer = E * r / (G * m2)
+        print(f"m1 = {answer:.4g} kg")
+    elif choice == "3":
+        answer = E * r / (G * m1)
+        print(f"m2 = {answer:.4g} kg")
+    else:
+        answer = G * m1 * m2 / E
+        print(f"r = {answer:.4g} m")
+    return answer
+
+
+def velOrbital(m1=None, r=None, v=None):
+    """Ask which variable of v = sqrt(G*m1 / r) to find, ask for the other values,
+    and return the answer."""
+    print("\nv = sqrt(G*m1 / r)")
+    print("1- Find orbital speed v")
+    print("2- Find mass m1")
+    print("3- Find orbital radius r")
+    while True:
+        choice = input("Input the number of your choice: ")
+        if choice == "1" or choice == "2" or choice == "3":
+            break
+        print("Invalid choice. Please enter 1, 2 or 3.")
+
+    m1 = r = v = 1.0
+    while True:
+        try:
+            if choice != "1":
+                v = float(input("Enter v (m/s): "))
+            if choice != "2":
+                m1 = float(input("Enter m1 (kg): "))
+            if choice != "3":
+                r = float(input("Enter r (m): "))
+        except ValueError:
+            print("Invalid input. Please enter a number, for example 5.97e24")
+            continue
+        if not (v > 0 and m1 > 0 and r > 0):
+            print("All values must be greater than 0. Please try again.")
+            continue
+        break
+
+    if choice == "1":
+        answer = math.sqrt(G * m1 / r)
+        print(f"v = {answer:.4g} m/s")
+    elif choice == "2":
+        answer = v ** 2 * r / G
+        print(f"m1 = {answer:.4g} kg")
+    else:
+        answer = G * m1 / v ** 2
+        print(f"r = {answer:.4g} m")
+    return answer
+
+
+while True:
+    print("\n1) Force  2) Acceleration  3) Potential energy  4) Orbital velocity  q) Quit")
+    pick = input("Formula: ").strip().lower()
+    if pick == "q":
+        break
+    elif pick == "1":
+        gravForce()
+    elif pick == "2":
+        gravAcc()
+    elif pick == "3":
+        gravPotential()
+    elif pick == "4":
+        velOrbital()
+    else:
+        print("Please choose 1 to 4 or q.")
