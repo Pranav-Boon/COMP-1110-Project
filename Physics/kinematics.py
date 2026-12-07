@@ -1,114 +1,279 @@
-
 import math
-def sDisplacement():
-    """Ask user to input the data needed to calculate the Displacement and return 
-    the final data"""
-    print("s = (u*t)+(0.5*a*t**2)")
-    inputed = True
-    while inputed:
-        u = input("Enter u: ")
-        t = input("Enter t: ")
-        a = input("Enter a: ")
-        try:
-            u = float(u)
-            t = float(t)
-            a = float(a)
-            s = (u*t)+(0.5*a*t**2)
-            inputed = False
-            break
-        except:
-            print("Invalid input. Please enter a valid number")
-    return s
 
-def uDisplacement():
-    """Ask user to input the data needed to calculate the Initial velocity 
-    Displacement and return the final data"""
-    print("u = (s - 0.5 * a * t**2) / t")
-    inputed = True
-    while inputed:
-        s = input("Enter s: ")
-        t = input("Enter t: ")
-        a = input("Enter a: ")
-        try:
-            s = float(s)
-            t = float(t)
-            a = float(a)
-            u = (s - 0.5 * a * t**2) / t
-            inputed = False
-            break
-        except:
-            print("Invalid input. Please enter a valid number")
-    return u
+CANNOT_CALCULATE = "Cannot calculate with those values (division by zero or square root of a negative number)."
 
-def aDisplacement():
-    """Ask user to input the data needed to calculate the acceleration Displacement and return 
-    the final data"""
-    print("a = 2 * (s - u * t) / t**2")
-    inputed = True
-    while inputed:
-        s = input("Enter s: ")
-        t = input("Enter t: ")
-        u = input("Enter u: ")
+# ---------------- Asking data ---------------------------------------------
+def askNumber(name):
+    """Ask for one number and keep asking until the user types a valid one"""
+    while True:
         try:
-            s = float(s)
-            t = float(t)
-            u = float(u)
-            a = 2 * (s - u * t) / t**2
-            inputed = False
-            break
-        except:
+            return float(input("Enter " + name + ": "))
+        except ValueError:
             print("Invalid input. Please enter a valid number")
-    return a
 
-def tDisplacement():
-    """Ask user to input the data needed to calculate the time Displacement and return 
-    the final data"""
-    print("t = (-u + sqrt(u**2 + 2 * a * s)) / a")
-    inputed = True
-    while inputed:
-        s = input("Enter s: ")
-        a = input("Enter a: ")
-        u = input("Enter u: ")
-        try:
-            s = float(s)
-            a = float(a)
-            u = float(u)
-            t = (-u + math.sqrt(u**2 + 2 * a * s)) / a
-            inputed = False
-            break
-        except:
-            print("Invalid input. Please enter a valid number")
-    return t
+# -------------------- Displacement --------------------------------------
+# s = ut + 0.5at^2
+def sDisplacement(u, t, a):
+    """Return s = (u*t)+(0.5*a*t**2), or None if it can't be calculated"""
+    try:
+        return (u*t)+(0.5*a*t**2)
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
 
-# Combination of everything while and making the user choose what he want to do
+def uDisplacement(s, t, a):
+    """Return u = (s - 0.5 * a * t**2) / t, or None if it can't be calculated"""
+    try:
+        return (s - 0.5 * a * t**2) / t
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+
+def aDisplacement(s, t, u):
+    """Return a = 2 * (s - u * t) / t**2, or None if it can't be calculated"""
+    try:
+        return 2 * (s - u * t) / t**2
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+
+def tDisplacement(s, a, u):
+    """Return t = (-u + sqrt(u**2 + 2 * a * s)) / a, or None if it can't be calculated"""
+    try:
+        return (-u + math.sqrt(u**2 + 2 * a * s)) / a
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+    
 def displacement():
-    """Function to ask the user to make an input choices of the calculation they want to make,
-    ask the user to make a new input if the is not beetween the choices otherwise calls the 
-    appropriate function based on choice and return the returned value"""
+    """Displacement menu. Asks for the data, calls the right helper and returns
+    the answer. Returns None if the user chooses to go back."""
     choices = ["1- Find straight-line Displacement",
                "2- Find Acceleration Displacement",
                "3- Find time Displacement",
-               "4- Find Initial Velocity Displacement"]
-   
-    print("\n".join(choices))
-    num_choice = input("Input the number of your choice:")
-    try:
-        num_choice = int(num_choice)
-        match num_choice:
-            case 1:
-                return sDisplacement()
-            case 2: 
-                return aDisplacement()
-            case 3:
-                return tDisplacement()
-            case 4:
-                return uDisplacement()
-            case _:
-                print("Invalid Choice. Please try again")
-                return displacement()
-            
-    except:
-        print("Invalid choice. Please Try again")
-        return displacement()
+               "4- Find Initial Velocity Displacement",
+               "5- Return"]
 
-print("Result-> ", displacement())
+    while True:
+        print("\n".join(choices))
+        choice = input("Input the number of your choice: ").strip()
+        match choice:
+            case "1":
+                print("s = (u*t)+(0.5*a*t**2)")
+                u = askNumber("u")
+                t = askNumber("t")
+                a = askNumber("a")
+                result = sDisplacement(u, t, a)
+            case "2":
+                print("a = 2 * (s - u * t) / t**2")
+                s = askNumber("s")
+                t = askNumber("t")
+                u = askNumber("u")
+                result = aDisplacement(s, t, u)
+            case "3":
+                print("t = (-u + sqrt(u**2 + 2 * a * s)) / a")
+                s = askNumber("s")
+                a = askNumber("a")
+                u = askNumber("u")
+                result = tDisplacement(s, a, u)
+            case "4":
+                print("u = (s - 0.5 * a * t**2) / t")
+                s = askNumber("s")
+                t = askNumber("t")
+                a = askNumber("a")
+                result = uDisplacement(s, t, a)
+            case "5":
+                return None
+            case _:
+                print("Invalid choice. Please try again")
+                continue
+
+        if result is None:
+            print(CANNOT_CALCULATE)
+            continue
+        return result
+    
+# ------------------- Velocity ------------------------------------
+# v = u + at
+def vVelocity(u, a, t):
+    """Return v = u + a * t, or None if it can't be calculated"""
+    try:
+        return u + a * t
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+
+def uVelocity(v, a, t):
+    """Return u = v - a * t, or None if it can't be calculated"""
+    try:
+        return v - a * t
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+
+def aVelocity(v, u, t):
+    """Return a = (v - u) / t, or None if it can't be calculated"""
+    try:
+        return (v - u) / t
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+
+def tVelocity(v, u, a):
+    """Return t = (v - u) / a, or None if it can't be calculated"""
+    try:
+        return (v - u) / a
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+
+def velocity():
+    """Velocity menu. Asks for the data, calls the right helper and returns
+    the answer. Returns None if the user chooses to go back."""
+    choices = ["1- Find Final Velocity",
+               "2- Find Initial Velocity",
+               "3- Find Acceleration",
+               "4- Find Time",
+               "5- Return"]
+
+    while True:
+        print("\n".join(choices))
+        choice = input("Input the number of your choice: ").strip()
+        match choice:
+            case "1":
+                print("v = u + a * t")
+                u = askNumber("u")
+                a = askNumber("a")
+                t = askNumber("t")
+                result = vVelocity(u, a, t)
+            case "2":
+                print("u = v - a * t")
+                v = askNumber("v")
+                a = askNumber("a")
+                t = askNumber("t")
+                result = uVelocity(v, a, t)
+            case "3":
+                print("a = (v - u) / t")
+                v = askNumber("v")
+                u = askNumber("u")
+                t = askNumber("t")
+                result = aVelocity(v, u, t)
+            case "4":
+                print("t = (v - u) / a")
+                v = askNumber("v")
+                u = askNumber("u")
+                a = askNumber("a")
+                result = tVelocity(v, u, a)
+            case "5":
+                return None
+            case _:
+                print("Invalid choice. Please try again")
+                continue
+
+        if result is None:
+            print(CANNOT_CALCULATE)
+            continue
+        return result
+
+
+# ------------------------ Timeless ------------------------------------------
+# v^2 = u^2 + 2as  (no time involved)
+def vTimeless(u, a, s):
+    """Return v = sqrt(u**2 + 2 * a * s), or None if it can't be calculated"""
+    try:
+        return math.sqrt(u**2 + 2 * a * s)
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+
+def uTimeless(v, a, s):
+    """Return u = sqrt(v**2 - 2 * a * s), or None if it can't be calculated"""
+    try:
+        return math.sqrt(v**2 - 2 * a * s)
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+
+def aTimeless(v, u, s):
+    """Return a = (v**2 - u**2) / (2 * s), or None if it can't be calculated"""
+    try:
+        return (v**2 - u**2) / (2 * s)
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+
+def sTimeless(v, u, a):
+    """Return s = (v**2 - u**2) / (2 * a), or None if it can't be calculated"""
+    try:
+        return (v**2 - u**2) / (2 * a)
+    except (ZeroDivisionError, ValueError, OverflowError):
+        return None
+
+def timeless():
+    """Timeless menu. Asks for the data, calls the right helper and returns
+    the answer. Returns None if the user chooses to go back."""
+    choices = ["1- Find Final Velocity",
+               "2- Find Initial Velocity",
+               "3- Find Acceleration",
+               "4- Find Displacement",
+               "5- Return"]
+
+    while True:
+        print("\n".join(choices))
+        choice = input("Input the number of your choice: ").strip()
+        match choice:
+            case "1":
+                print("v = sqrt(u**2 + 2 * a * s)")
+                u = askNumber("u")
+                a = askNumber("a")
+                s = askNumber("s")
+                result = vTimeless(u, a, s)
+            case "2":
+                print("u = sqrt(v**2 - 2 * a * s)")
+                v = askNumber("v")
+                a = askNumber("a")
+                s = askNumber("s")
+                result = uTimeless(v, a, s)
+            case "3":
+                print("a = (v**2 - u**2) / (2 * s)")
+                v = askNumber("v")
+                u = askNumber("u")
+                s = askNumber("s")
+                result = aTimeless(v, u, s)
+            case "4":
+                print("s = (v**2 - u**2) / (2 * a)")
+                v = askNumber("v")
+                u = askNumber("u")
+                a = askNumber("a")
+                result = sTimeless(v, u, a)
+            case "5":
+                return None
+            case _:
+                print("Invalid choice. Please try again")
+                continue
+
+        if result is None:
+            print(CANNOT_CALCULATE)
+            continue
+        return result
+
+
+# ---------------------- Main menu ----------------------------------
+def mainKine():
+    """Main menu. Keeps going back to the menu after each calculation
+    until the user chooses Quit."""
+    choices = ["1- Displacement  (s = ut + 0.5at^2)",
+               "2- Velocity      (v = u + at)",
+               "3- Timeless      (v^2 = u^2 + 2as)",
+               "4- Quit"]
+
+    while True:
+        print("\n".join(choices))
+        choice = input("Input the number of your choice: ").strip()
+        match choice:
+            case "1":
+                result = displacement()
+            case "2":
+                result = velocity()
+            case "3":
+                result = timeless()
+            case "4":
+                print("Goodbye")
+                return
+            case _:
+                print("Invalid choice. Please try again")
+                continue
+
+        # result is None when the user chose "Return" in a sub-menu
+        if result is not None:
+            print("Result-> ", result)
+
