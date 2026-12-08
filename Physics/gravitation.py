@@ -5,6 +5,64 @@ G = 6.674e-11  # gravitational constant, N m^2 / kg^2
 
 
 # ==============================================================================
+# Calculation functions that only calculate and return a value
+# nothing is typed or printed, so they can be tested with plain asserts
+# The name says what is found, then the formula: fForce finds F in the force formula
+# For the energy formula the energy is the SIZE |E| when it is a known value
+# ==============================================================================
+
+# Force: F = G*m1*m2 / r**2
+def fForce(m1, m2, r):
+    return G * m1 * m2 / r ** 2
+
+def m1Force(F, m2, r):
+    return F * r ** 2 / (G * m2)
+
+def m2Force(F, m1, r):
+    return F * r ** 2 / (G * m1)
+
+def rForce(F, m1, m2):
+    return math.sqrt(G * m1 * m2 / F)
+
+
+# Acceleration: g = G*m1 / r**2
+def gAcc(m1, r):
+    return G * m1 / r ** 2
+
+def m1Acc(g, r):
+    return g * r ** 2 / G
+
+def rAcc(g, m1):
+    return math.sqrt(G * m1 / g)
+
+
+# Potential energy: E = -G*m1*m2 / r
+def ePotential(m1, m2, r):
+    return -G * m1 * m2 / r
+
+def m1Potential(E, m2, r):
+    return E * r / (G * m2)
+
+def m2Potential(E, m1, r):
+    return E * r / (G * m1)
+
+def rPotential(E, m1, m2):
+    return G * m1 * m2 / E
+
+
+# Orbital velocity: v = sqrt(G*m1 / r)
+def vOrbital(m1, r):
+    return math.sqrt(G * m1 / r)
+
+def m1Orbital(v, r):
+    return v ** 2 * r / G
+
+def rOrbital(v, m1):
+    return G * m1 / v ** 2
+
+
+
+# ==============================================================================
 # 1. Newton's law of universal gravitation: F = G*m1*m2 / r**2
 #===============================================================================
 def gravForce(m1=None, m2=None, r=None, F=None):
@@ -31,7 +89,7 @@ def gravForce(m1=None, m2=None, r=None, F=None):
         return None
 
 
-    # startiung values for m1, m2, r, F. All are set to 1.0 as a harmless placeholder.
+    # starting values for m1, m2, r, F. All are set to 1.0 as a harmless placeholder.
     # the variable we are solving for is never typed in, so it would not exist.
     # when the check `F > 0 and m1 > 0 ...` below runs, comparing a missing value (None) with 0 would crash with a TypeError.
     m1 = m2 = r = F = 1.0
@@ -59,16 +117,16 @@ def gravForce(m1=None, m2=None, r=None, F=None):
         break
 
     if choice == "1":
-        answer = G * m1 * m2 / r ** 2
+        answer = fForce(m1, m2, r)
         print(f"F = {answer:.4g} N")
     elif choice == "2":
-        answer = F * r ** 2 / (G * m2)
+        answer = m1Force(F, m2, r)
         print(f"m1 = {answer:.4g} kg")
     elif choice == "3":
-        answer = F * r ** 2 / (G * m1)
+        answer = m2Force(F, m1, r)
         print(f"m2 = {answer:.4g} kg")
     else:
-        answer = math.sqrt(G * m1 * m2 / F)
+        answer = rForce(F, m1, m2)
         print(f"r = {answer:.4g} m")
     return answer
 
@@ -116,13 +174,13 @@ def gravAcc(m1=None, r=None, g=None):
         break
 
     if choice == "1":
-        answer = G * m1 / r ** 2
+        answer = gAcc(m1, r)
         print(f"g = {answer:.4g} m/s^2")
     elif choice == "2":
-        answer = g * r ** 2 / G
+        answer = m1Acc(g, r)
         print(f"m1 = {answer:.4g} kg")
     else:
-        answer = math.sqrt(G * m1 / g)
+        answer = rAcc(g, m1)
         print(f"r = {answer:.4g} m")
     return answer
 
@@ -174,16 +232,16 @@ def gravPotential(m1=None, m2=None, r=None, E=None):
         break
 
     if choice == "1":
-        answer = -G * m1 * m2 / r
+        answer = ePotential(m1, m2, r)
         print(f"E = {answer:.4g} J")
     elif choice == "2":
-        answer = E * r / (G * m2)
+        answer = m1Potential(E, m2, r)
         print(f"m1 = {answer:.4g} kg")
     elif choice == "3":
-        answer = E * r / (G * m1)
+        answer = m2Potential(E, m1, r)
         print(f"m2 = {answer:.4g} kg")
     else:
-        answer = G * m1 * m2 / E
+        answer = rPotential(E, m1, m2)
         print(f"r = {answer:.4g} m")
     return answer
 
@@ -230,13 +288,13 @@ def velOrbital(m1=None, r=None, v=None):
         break
 
     if choice == "1":
-        answer = math.sqrt(G * m1 / r)
+        answer = vOrbital(m1, r)
         print(f"v = {answer:.4g} m/s")
     elif choice == "2":
-        answer = v ** 2 * r / G
+        answer = m1Orbital(v, r)
         print(f"m1 = {answer:.4g} kg")
     else:
-        answer = G * m1 / v ** 2
+        answer = rOrbital(v, m1)
         print(f"r = {answer:.4g} m")
     return answer
 
