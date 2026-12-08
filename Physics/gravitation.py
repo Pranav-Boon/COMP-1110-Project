@@ -15,15 +15,20 @@ def gravForce(m1=None, m2=None, r=None, F=None):
     print("2- Find mass m1")
     print("3- Find mass m2")
     print("4- Find distance r")
+    print("0- Go back")
 
 
     # placeholders: the variable we solve for is replaced by the answer below
     # Ask until the user types one of the valid choices then break once the user has entered valid answer.
     while True:
         choice = input("Input the number of your choice: ")
-        if choice == "1" or choice == "2" or choice == "3" or choice == "4":
+        if choice == "0" or choice == "1" or choice == "2" or choice == "3" or choice == "4":
             break
-        print("Invalid choice. Please enter 1, 2, 3 or 4.")
+        print("Invalid choice. Please enter 0, 1, 2, 3 or 4.")
+
+    # going back: nothing was calculated, so return None and the menu is shown again.
+    if choice == "0":
+        return None
 
 
     # startiung values for m1, m2, r, F. All are set to 1.0 as a harmless placeholder.
@@ -79,11 +84,16 @@ def gravAcc(m1=None, r=None, g=None):
     print("1- Find acceleration g")
     print("2- Find mass m1")
     print("3- Find distance r")
+    print("0- Go back")
     while True:
         choice = input("Input the number of your choice: ")
-        if choice == "1" or choice == "2" or choice == "3":
+        if choice == "0" or choice == "1" or choice == "2" or choice == "3":
             break
-        print("Invalid choice. Please enter 1, 2 or 3.")
+        print("Invalid choice. Please enter 0, 1, 2 or 3.")
+
+    # going back: nothing was calculated, so return None and the menu is shown again.
+    if choice == "0":
+        return None
 
     # placeholders: the variable we solve for is replaced by the answer below
     m1 = r = g = 1.0
@@ -130,11 +140,16 @@ def gravPotential(m1=None, m2=None, r=None, E=None):
     print("2- Find mass m1")
     print("3- Find mass m2")
     print("4- Find distance r")
+    print("0- Go back")
     while True:
         choice = input("Input the number of your choice: ")
-        if choice == "1" or choice == "2" or choice == "3" or choice == "4":
+        if choice == "0" or choice == "1" or choice == "2" or choice == "3" or choice == "4":
             break
-        print("Invalid choice. Please enter 1, 2, 3 or 4.")
+        print("Invalid choice. Please enter 0, 1, 2, 3 or 4.")
+
+    # going back: nothing was calculated, so return None and the menu is shown again.
+    if choice == "0":
+        return None
 
     # placeholders: the variable we solve for is replaced by the answer below
     # ask user to type positive value for it to pass the check 
@@ -184,11 +199,16 @@ def velOrbital(m1=None, r=None, v=None):
     print("1- Find orbital speed v")
     print("2- Find mass m1")
     print("3- Find orbital radius r")
+    print("0- Go back")
     while True:
         choice = input("Input the number of your choice: ")
-        if choice == "1" or choice == "2" or choice == "3":
+        if choice == "0" or choice == "1" or choice == "2" or choice == "3":
             break
-        print("Invalid choice. Please enter 1, 2 or 3.")
+        print("Invalid choice. Please enter 0, 1, 2 or 3.")
+
+    # going back: nothing was calculated, so return None and the menu is shown again.
+    if choice == "0":
+        return None
 
     # placeholders: the variable we solve for is replaced by the answer below
     m1 = r = v = 1.0
@@ -221,18 +241,33 @@ def velOrbital(m1=None, r=None, v=None):
     return answer
 
 
-while True:
-    print("\n1) Force  2) Acceleration  3) Potential energy  4) Orbital velocity  q) Quit")
-    pick = input("Formula: ").strip().lower()
-    if pick == "q":
-        break
-    elif pick == "1":
-        gravForce()
-    elif pick == "2":
-        gravAcc()
-    elif pick == "3":
-        gravPotential()
-    elif pick == "4":
-        velOrbital()
-    else:
-        print("Please choose 1 to 4 or q.")
+
+# ==============================================================================
+# Gravitation menu: shows the four formulas until the user goes back
+# ==============================================================================
+def gravitationMenu():
+    """Show the gravitation formulas, run the one chosen, and show the menu
+    again until the user chooses 0 to go back."""
+    while True:
+        print("\nGravitation formulas:")
+        print("1) Force")
+        print("2) Acceleration")
+        print("3) Potential energy")
+        print("4) Orbital velocity")
+        print("0) Back")
+        pick = input("Your choice: ").strip()
+        if pick == "0":
+            break
+        elif pick == "1":
+            gravForce()
+        elif pick == "2":
+            gravAcc()
+        elif pick == "3":
+            gravPotential()
+        elif pick == "4":
+            velOrbital()
+        else:
+            print("Please choose 0 to 4.")
+
+
+gravitationMenu()
