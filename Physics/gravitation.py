@@ -1,8 +1,12 @@
 import math
 
+# gravitational constant is used by all functions in this module, so it is defined here at the top.
 G = 6.674e-11  # gravitational constant, N m^2 / kg^2
 
 
+# ==============================================================================
+# 1. Newton's law of universal gravitation: F = G*m1*m2 / r**2
+#===============================================================================
 def gravForce(m1=None, m2=None, r=None, F=None):
     """Ask which variable of F = G*m1*m2 / r**2 to find, ask for the other values,
     and return the answer."""
@@ -11,15 +15,25 @@ def gravForce(m1=None, m2=None, r=None, F=None):
     print("2- Find mass m1")
     print("3- Find mass m2")
     print("4- Find distance r")
+
+
+    # placeholders: the variable we solve for is replaced by the answer below
+    # Ask until the user types one of the valid choices then break once the user has entered valid answer.
     while True:
         choice = input("Input the number of your choice: ")
         if choice == "1" or choice == "2" or choice == "3" or choice == "4":
             break
         print("Invalid choice. Please enter 1, 2, 3 or 4.")
 
-    # placeholders: the variable we solve for is replaced by the answer below
+
+    # startiung values for m1, m2, r, F. All are set to 1.0 as a harmless placeholder.
+    # the variable we are solving for is never typed in, so it would not exist.
+    # when the check `F > 0 and m1 > 0 ...` below runs, comparing a missing value (None) with 0 would crash with a TypeError.
     m1 = m2 = r = F = 1.0
+
+
     while True:
+        # try/except prevents ValueError if the user types a non-number.
         try:
             if choice != "1":
                 F = float(input("Enter F (N): "))
@@ -32,6 +46,8 @@ def gravForce(m1=None, m2=None, r=None, F=None):
         except ValueError:
             print("Invalid input. Please enter a number, for example 5.97e24")
             continue
+
+        # check that all values are greater than 0. If not, print a message and ask again.
         if not (F > 0 and m1 > 0 and m2 > 0 and r > 0):
             print("All values must be greater than 0. Please try again.")
             continue
@@ -52,6 +68,10 @@ def gravForce(m1=None, m2=None, r=None, F=None):
     return answer
 
 
+
+# ==============================================================================
+# 2. Gravitational acceleration: g = G*m1 / r**2
+# ==============================================================================
 def gravAcc(m1=None, r=None, g=None):
     """Ask which variable of g = G*m1 / r**2 to find, ask for the other values,
     and return the answer."""
@@ -65,8 +85,10 @@ def gravAcc(m1=None, r=None, g=None):
             break
         print("Invalid choice. Please enter 1, 2 or 3.")
 
+    # placeholders: the variable we solve for is replaced by the answer below
     m1 = r = g = 1.0
     while True:
+        # try/except prevents ValueError if the user types a non-number.
         try:
             if choice != "1":
                 g = float(input("Enter g (m/s^2): "))
@@ -77,6 +99,7 @@ def gravAcc(m1=None, r=None, g=None):
         except ValueError:
             print("Invalid input. Please enter a number, for example 5.97e24")
             continue
+        # check that all values are greater than 0. If not, print a message and ask again.
         if not (g > 0 and m1 > 0 and r > 0):
             print("All values must be greater than 0. Please try again.")
             continue
@@ -94,6 +117,10 @@ def gravAcc(m1=None, r=None, g=None):
     return answer
 
 
+
+# ==============================================================================
+# 3. Gravitational potential energy: E = -G*m1*m2 / r
+# ==============================================================================
 def gravPotential(m1=None, m2=None, r=None, E=None):
     """Ask which variable of E = -G*m1*m2 / r to find, ask for the other values,
     and return the answer. E is negative; the user types its size and the
@@ -109,8 +136,11 @@ def gravPotential(m1=None, m2=None, r=None, E=None):
             break
         print("Invalid choice. Please enter 1, 2, 3 or 4.")
 
+    # placeholders: the variable we solve for is replaced by the answer below
+    # ask user to type positive value for it to pass the check 
     m1 = m2 = r = E = 1.0  # E here means the size |E|
     while True:
+        # try/except prevents ValueError if the user types a non-number.
         try:
             if choice != "1":
                 E = float(input("Enter the size of E, without the minus sign (J): "))
@@ -143,6 +173,10 @@ def gravPotential(m1=None, m2=None, r=None, E=None):
     return answer
 
 
+
+# ==============================================================================
+# 4. Orbital velocity: v = sqrt(G*m1 / r)
+# ==============================================================================
 def velOrbital(m1=None, r=None, v=None):
     """Ask which variable of v = sqrt(G*m1 / r) to find, ask for the other values,
     and return the answer."""
@@ -156,9 +190,11 @@ def velOrbital(m1=None, r=None, v=None):
             break
         print("Invalid choice. Please enter 1, 2 or 3.")
 
+    # placeholders: the variable we solve for is replaced by the answer below
     m1 = r = v = 1.0
     while True:
         try:
+            # try/except prevents ValueError if the user types a non-number.
             if choice != "1":
                 v = float(input("Enter v (m/s): "))
             if choice != "2":
