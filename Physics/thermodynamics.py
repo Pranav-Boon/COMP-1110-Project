@@ -1,7 +1,7 @@
 import math
 def SH_Capacity():
 
-    print("\n--- Specific Heat Capacity ---")
+    print("\n--- Thermal Physics ---")
     print("1. Specific Heat Capacity (c)")
     print("2. Heat Energy (Q)")
     print("3. Mass (m)")
@@ -13,8 +13,7 @@ def SH_Capacity():
         Q = float(input("Enter Heat Energy (J): "))
         m = float(input("Enter Mass (kg): "))
         T = float(input("Enter Temperature Change (C): "))
-   c = Q / (m * T)
-
+        c = Q / (m * T)
         print("Specific Heat Capacity =", c, "J/kg C")
 
     elif choice == "2":
@@ -32,7 +31,7 @@ def SH_Capacity():
         T = float(input("Enter Temperature Change (C): "))
 
         m = Q / (c * T)
-  print("Mass =", m, "kg")
+        print("Mass =", m, "kg")
 
     elif choice == "4":
         Q = float(input("Enter Heat Energy (J): "))
@@ -53,7 +52,8 @@ def Gas_Pressure():
     print("\n--- Gas Pressure ---")
     print("1. Pressure (P)")
     print("2. Force (F)")
-    print("3. Area (A)")   choice = input("Which variable are you looking for? ")
+    print("3. Area (A)")   
+    choice = input("Which variable are you looking for? ")
 
     if choice == "1":
         F = float(input("Enter Force (N): "))
@@ -73,7 +73,8 @@ def Gas_Pressure():
 
     elif choice == "3":
         F = float(input("Enter Force (N): "))
-        P = float(input("Enter Pressure (Pa): "))    A = F / P
+        P = float(input("Enter Pressure (Pa): "))    
+        A = F / P
 
         print("Area =", A, "m2")
 
@@ -93,7 +94,7 @@ def Gas_Temp():
     choice = input("Which variable are you looking for? ")
 
     R = 8.314
-  if choice == "1":
+    if choice == "1":
         P = float(input("Enter Pressure (Pa): "))
         V = float(input("Enter Volume (m3): "))
         n = float(input("Enter Number of Moles: "))
@@ -114,7 +115,8 @@ def Gas_Temp():
     elif choice == "3":
         P = float(input("Enter Pressure (Pa): "))
         n = float(input("Enter Number of Moles: "))
-        T = float(input("Enter Temperature (K): "))  V = (n * R * T) / P
+        T = float(input("Enter Temperature (K): "))  
+        V = (n * R * T) / P
 
         print("Volume =", V, "m3")
 
@@ -151,7 +153,8 @@ def Heat_Energy():
     elif choice == "2":
         Q = float(input("Enter Heat Energy (J): "))
         c = float(input("Enter Specific Heat Capacity: "))
-        T = float(input("Enter Temperature Change (C): "))   m = Q / (c * T)
+        T = float(input("Enter Temperature Change (C): "))   
+        m = Q / (c * T)
 
         print("Mass =", m, "kg")
 
@@ -170,7 +173,7 @@ def Heat_Energy():
         c = float(input("Enter Specific Heat Capacity: "))
 
         T = Q / (m * c)
-   print("Temperature Change =", T, "C")
+        print("Temperature Change =", T, "C")
 
     else:
         print("Please choose from the given options")
@@ -190,7 +193,7 @@ while True:
 
     if choice == "1":
         SH_Capacity()
- elif choice == "2":
+    elif choice == "2":
         Gas_Pressure()
 
     elif choice == "3":
@@ -205,3 +208,4 @@ while True:
 
     else:
         print("Please choose from the given options")
+       
