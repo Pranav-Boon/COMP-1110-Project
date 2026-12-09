@@ -1,7 +1,7 @@
 # Physics Calculator
 
 #### Interactive app: [https://comp1110-physics-calculator.ai.studio/]
-#### Team: Pranav Booneeady, Santatra Raharifidinirina, Mwelwa Chikoya — COMP 1110, Fall 2026
+#### Team: Pranav Booneeady(T00799598), Santatra Raharifidinirina(T00779639), Mwelwa Chikoya(T00767901) — COMP 1110, Fall 2026
 #### Repository: [https://github.com/Pranav-Boon/COMP-1110-Project.git]
 
 ## Description
