@@ -181,32 +181,28 @@ def Heat_Energy():
 
 
 # Main Program
-while True:
+def thermodynamicsMenu():
+    while True:
 
-    print("\n===== THERMAL PHYSICS =====")
-    print("1. Specific Heat Capacity")
-    print("2. Gas Pressure")
-    print("3. Gas Temperature")
-    print("4. Heat Energy")
-    print("5. Exit")
+        print("\n===== THERMAL PHYSICS =====")
+        print("1. Specific Heat Capacity")
+        print("2. Gas Pressure")
+        print("3. Gas Temperature")
+        print("4. Heat Energy")
+        print("5. Exit")
 
-    choice = input("What would you like to calculate? ")
+        choice = input("What would you like to calculate? ")
 
-    if choice == "1":
-        SH_Capacity()
-    elif choice == "2":
-        Gas_Pressure()
-
-    elif choice == "3":
-        Gas_Temp()
-
-    elif choice == "4":
-        Heat_Energy()
-
-    elif choice == "5":
-        print("Thanks for using the calculator!")
-        break
-
-    else:
-        print("Please choose from the given options")
-       
+        if choice == "1":
+            SH_Capacity()
+        elif choice == "2":
+            Gas_Pressure()
+        elif choice == "3":
+            Gas_Temp()
+        elif choice == "4":
+            Heat_Energy()
+        elif choice == "5":
+            print("Thanks for using the calculator!")
+            break
+        else:
+            print("Please choose from the given options")

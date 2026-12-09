@@ -326,6 +326,3 @@ def gravitationMenu():
             velOrbital()
         else:
             print("Please choose 0 to 4.")
-
-
-gravitationMenu()
