@@ -1,5 +1,5 @@
 import math
-import kinematics
+import Physics.kinematics as kine
 def SH_Capacity():
 
     print("\n--- Thermal Physics ---")
@@ -11,33 +11,33 @@ def SH_Capacity():
     choice = input("Which variable are you looking for? ")
 
     if choice == "1":
-        Q = kinematics.askNumber("Enter Heat Energy (J): ")
-        m = kinematics.askNumber("Enter Mass (kg): ")
-        T = kinematics.askNumber("Enter Temperature Change (C): ")
+        Q = kine.askNumber("Enter Heat Energy (J): ")
+        m = kine.askNumber("Enter Mass (kg): ")
+        T = kine.askNumber("Enter Temperature Change (C): ")
         c = Q / (m * T)
         print("Specific Heat Capacity =", c, "J/kg C")
 
     elif choice == "2":
-        m = kinematics.askNumber(input("Enter Mass (kg): "))
-        c = kinematics.askNumber("Enter Specific Heat Capacity: ")
-        T = kinematics.askNumber("Enter Temperature Change (C): ")
+        m = kine.askNumber(input("Enter Mass (kg): "))
+        c = kine.askNumber("Enter Specific Heat Capacity: ")
+        T = kine.askNumber("Enter Temperature Change (C): ")
 
         Q = m * c * T
 
         print("Heat Energy =", Q, "J")
 
     elif choice == "3":
-        Q = kinematics.askNumber("Enter Heat Energy (J): ")
-        c = kinematics.askNumber("Enter Specific Heat Capacity: ")
-        T = kinematics.askNumber("Enter Temperature Change (C): ")
+        Q = kine.askNumber("Enter Heat Energy (J): ")
+        c = kine.askNumber("Enter Specific Heat Capacity: ")
+        T = kine.askNumber("Enter Temperature Change (C): ")
 
         m = Q / (c * T)
         print("Mass =", m, "kg")
 
     elif choice == "4":
-        Q = kinematics.askNumber("Enter Heat Energy (J): ")
-        m = kinematics.askNumber("Enter Mass (kg): ")
-        c = kinematics.askNumber("Enter Specific Heat Capacity: ")
+        Q = kine.askNumber("Enter Heat Energy (J): ")
+        m = kine.askNumber("Enter Mass (kg): ")
+        c = kine.askNumber("Enter Specific Heat Capacity: ")
 
         T = Q / (m * c)
 
@@ -57,24 +57,24 @@ def Gas_Pressure():
     choice = input("Which variable are you looking for? ")
 
     if choice == "1":
-        F = kinematics.askNumber("Enter Force (N): ")
-        A = kinematics.askNumber("Enter Area (m2): ")
+        F = kine.askNumber("Enter Force (N): ")
+        A = kine.askNumber("Enter Area (m2): ")
 
         P = F / A
 
         print("Pressure =", P, "Pa")
 
     elif choice == "2":
-        P = kinematics.askNumber("Enter Pressure (Pa): ")
-        A = kinematics.askNumber("Enter Area (m2): ")
+        P = kine.askNumber("Enter Pressure (Pa): ")
+        A = kine.askNumber("Enter Area (m2): ")
 
         F = P * A
 
         print("Force =", F, "N")
 
     elif choice == "3":
-        F = kinematics.askNumber("Enter Force (N): ")
-        P = kinematics.askNumber("Enter Pressure (Pa): ")   
+        F = kine.askNumber("Enter Force (N): ")
+        P = kine.askNumber("Enter Pressure (Pa): ")   
         A = F / P
 
         print("Area =", A, "m2")
@@ -96,35 +96,35 @@ def Gas_Temp():
 
     R = 8.314
     if choice == "1":
-        P = kinematics.askNumber("Enter Pressure (Pa): ")
-        V = kinematics.askNumber("Enter Volume (m3): ")
-        n = kinematics.askNumber("Enter Number of Moles: ")
+        P = kine.askNumber("Enter Pressure (Pa): ")
+        V = kine.askNumber("Enter Volume (m3): ")
+        n = kine.askNumber("Enter Number of Moles: ")
 
         T = (P * V) / (n * R)
 
         print("Temperature =", T, "K")
 
     elif choice == "2":
-        n = kinematics.askNumber("Enter Number of Moles: ")
-        T = kinematics.askNumber("Enter Temperature (K): ")
-        V = kinematics.askNumber("Enter Volume (m3): ")
+        n = kine.askNumber("Enter Number of Moles: ")
+        T = kine.askNumber("Enter Temperature (K): ")
+        V = kine.askNumber("Enter Volume (m3): ")
 
         P = (n * R * T) / V
 
         print("Pressure =", P, "Pa")
 
     elif choice == "3":
-        P = kinematics.askNumber("Enter Pressure (Pa): ")
-        n = kinematics.askNumber("Enter Number of Moles: ")
-        T = kinematics.askNumber("Enter Temperature (K): ")  
+        P = kine.askNumber("Enter Pressure (Pa): ")
+        n = kine.askNumber("Enter Number of Moles: ")
+        T = kine.askNumber("Enter Temperature (K): ")  
         V = (n * R * T) / P
 
         print("Volume =", V, "m3")
 
     elif choice == "4":
-        P = kinematics.askNumber("Enter Pressure (Pa): ")
-        V = kinematics.askNumber("Enter Volume (m3): ")
-        T = kinematics.askNumber("Enter Temperature (K): ")
+        P = kine.askNumber("Enter Pressure (Pa): ")
+        V = kine.askNumber("Enter Volume (m3): ")
+        T = kine.askNumber("Enter Temperature (K): ")
 
         n = (P * V) / (R * T)
 
@@ -143,35 +143,35 @@ def Heat_Energy():
     choice = input("Which variable are you looking for? ")
 
     if choice == "1":
-        m = kinematics.askNumber("Enter Mass (kg): ")
-        c = kinematics.askNumber("Enter Specific Heat Capacity: ")
-        T = kinematics.askNumber("Enter Temperature Change (C): ")
+        m = kine.askNumber("Enter Mass (kg): ")
+        c = kine.askNumber("Enter Specific Heat Capacity: ")
+        T = kine.askNumber("Enter Temperature Change (C): ")
 
         Q = m * c * T
 
         print("Heat Energy =", Q, "J")
 
     elif choice == "2":
-        Q = kinematics.askNumber("Enter Heat Energy (J): ")
-        c = kinematics.askNumber("Enter Specific Heat Capacity: ")
-        T = kinematics.askNumber("Enter Temperature Change (C): ")   
+        Q = kine.askNumber("Enter Heat Energy (J): ")
+        c = kine.askNumber("Enter Specific Heat Capacity: ")
+        T = kine.askNumber("Enter Temperature Change (C): ")   
         m = Q / (c * T)
 
         print("Mass =", m, "kg")
 
     elif choice == "3":
-        Q = kinematics.askNumber("Enter Heat Energy (J): ")
-        m = kinematics.askNumber("Enter Mass (kg): ")
-        T = kinematics.askNumber("Enter Temperature Change (C): ")
+        Q = kine.askNumber("Enter Heat Energy (J): ")
+        m = kine.askNumber("Enter Mass (kg): ")
+        T = kine.askNumber("Enter Temperature Change (C): ")
 
         c = Q / (m * T)
 
         print("Specific Heat Capacity =", c, "J/kg C")
 
     elif choice == "4":
-        Q = kinematics.askNumber("Enter Heat Energy (J): ")
-        m = kinematics.askNumber("Enter Mass (kg): ")
-        c = kinematics.askNumber("Enter Specific Heat Capacity: ")
+        Q = kine.askNumber("Enter Heat Energy (J): ")
+        m = kine.askNumber("Enter Mass (kg): ")
+        c = kine.askNumber("Enter Specific Heat Capacity: ")
 
         T = Q / (m * c)
         print("Temperature Change =", T, "C")
@@ -202,7 +202,6 @@ def thermodynamicsMenu():
         elif choice == "4":
             Heat_Energy()
         elif choice == "5":
-            print("Thanks for using the calculator!")
             break
         else:
             print("Please choose from the given options")

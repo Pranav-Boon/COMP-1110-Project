@@ -254,7 +254,7 @@ def mainKine():
     choices = ["1- Displacement  (s = ut + 0.5at^2)",
                "2- Velocity      (v = u + at)",
                "3- Timeless      (v^2 = u^2 + 2as)",
-               "4- Quit"]
+               "4- Return"]
 
     while True:
         print("\n".join(choices))
