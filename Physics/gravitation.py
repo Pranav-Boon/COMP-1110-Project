@@ -325,4 +325,4 @@ def gravitationMenu():
         elif pick == "4":
             velOrbital()
         else:
-            print("Please choose 0 to 4.")
+            print("Invalid choice. Please choose from 0 to 4.")
