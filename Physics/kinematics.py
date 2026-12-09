@@ -10,6 +10,14 @@ def askNumber(name):
             return float(input("Enter " + name + ": "))
         except ValueError:
             print("Invalid input. Please enter a valid number")
+def askTime():
+    """Ask for the time until user input positive or zero time """
+    t = askNumber("time")
+    while t<0:
+        print("Invalid Time, please try again.")
+        t = askNumber("time")
+    return t
+
 
 # -------------------- Displacement --------------------------------------
 # s = ut + 0.5at^2
@@ -57,13 +65,13 @@ def displacement():
             case "1":
                 print("s = (u*t)+(0.5*a*t**2)")
                 u = askNumber("u")
-                t = askNumber("t")
+                t = askTime()
                 a = askNumber("a")
                 result = sDisplacement(u, t, a)
             case "2":
                 print("a = 2 * (s - u * t) / t**2")
                 s = askNumber("s")
-                t = askNumber("t")
+                t = askTime()
                 u = askNumber("u")
                 result = aDisplacement(s, t, u)
             case "3":
@@ -75,7 +83,7 @@ def displacement():
             case "4":
                 print("u = (s - 0.5 * a * t**2) / t")
                 s = askNumber("s")
-                t = askNumber("t")
+                t = askTime()
                 a = askNumber("a")
                 result = uDisplacement(s, t, a)
             case "5":
@@ -136,19 +144,19 @@ def velocity():
                 print("v = u + a * t")
                 u = askNumber("u")
                 a = askNumber("a")
-                t = askNumber("t")
+                t = askTime()
                 result = vVelocity(u, a, t)
             case "2":
                 print("u = v - a * t")
                 v = askNumber("v")
                 a = askNumber("a")
-                t = askNumber("t")
+                t = askTime()
                 result = uVelocity(v, a, t)
             case "3":
                 print("a = (v - u) / t")
                 v = askNumber("v")
                 u = askNumber("u")
-                t = askNumber("t")
+                t = askTime()
                 result = aVelocity(v, u, t)
             case "4":
                 print("t = (v - u) / a")
@@ -277,3 +285,4 @@ def mainKine():
         if result is not None:
             print("Result-> ", result)
 
+mainKine()
